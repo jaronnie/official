@@ -4,18 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jaronnie - 个人主页</title>
+    <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/jaronnie">
+    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/jaronnie">
     <style>
         :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --glass-bg: rgba(255, 255, 255, 0.25);
-            --glass-border: rgba(255, 255, 255, 0.18);
-            --text-primary: #2d3748;
-            --text-secondary: #718096;
-            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
-            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.2);
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(20, 20, 30, 0.6);
+            --text-primary: #ffffff;
+            --text-secondary: #8b8b9e;
+            --accent-cyan: #00f5ff;
+            --accent-purple: #9d4edd;
+            --accent-pink: #ff006e;
+            --border-glow: rgba(0, 245, 255, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
 
         * {
@@ -25,37 +26,54 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-            min-height: 100vh;
-            padding: 40px 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-dark);
             color: var(--text-primary);
+            min-height: 100vh;
             position: relative;
             overflow-x: hidden;
         }
 
+        /* 动态背景 */
         body::before {
             content: '';
             position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: backgroundMove 20s linear infinite;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(157, 78, 221, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+            animation: gradientMove 20s ease infinite;
             pointer-events: none;
             z-index: 0;
         }
 
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+        /* 网格背景 */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 30s linear infinite;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        @keyframes backgroundMove {
+        @keyframes gradientMove {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes gridMove {
             0% { transform: translate(0, 0); }
             100% { transform: translate(50px, 50px); }
         }
@@ -63,256 +81,443 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
+            padding: 60px 40px;
             position: relative;
             z-index: 1;
         }
 
-        /* 玻璃态卡片 */
-        .glass-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            box-shadow: var(--shadow-lg);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        /* 导航栏 */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 80px;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
         }
 
-        .glass-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-xl);
-        }
-
-        /* 头部个人信息 */
-        .profile-section {
-            padding: 60px 40px;
-            text-align: center;
-            margin-bottom: 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .profile-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-            animation: float 8s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            50% { transform: translate(-20px, -20px) rotate(5deg); }
-        }
-
-        .avatar-wrapper {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 25px;
-        }
-
-        .avatar {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 5px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            object-fit: cover;
-            transition: all 0.4s ease;
-        }
-
-        .avatar:hover {
-            transform: scale(1.05) rotate(5deg);
-            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
-        }
-
-        .status-badge {
-            position: absolute;
-            bottom: 8px;
-            right: 8px;
-            width: 24px;
-            height: 24px;
-            background: #48bb78;
-            border: 3px solid white;
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.7); }
-            50% { box-shadow: 0 0 0 10px rgba(72, 187, 120, 0); }
-        }
-
-        .name {
-            font-size: 3em;
+        .nav-logo {
+            font-size: 1.8em;
             font-weight: 800;
-            margin-bottom: 8px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: -1px;
+            text-decoration: none;
+            position: relative;
         }
 
-        .username {
-            font-size: 1.3em;
-            color: rgba(255, 255, 255, 0.9);
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-logo:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95em;
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        /* 个人简介 */
+        .hero {
+            margin-bottom: 100px;
+            text-align: center;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-cyan);
+            box-shadow: 0 0 40px rgba(0, 245, 255, 0.3);
+            object-fit: cover;
+            transition: all 0.4s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(0, 245, 255, 0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 50%, var(--accent-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5em;
+            color: var(--text-secondary);
             margin-bottom: 20px;
             font-weight: 500;
         }
 
-        .bio {
-            font-size: 1.15em;
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 30px;
-            line-height: 1.7;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            position: relative;
-            z-index: 1;
+        .hero-description {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
         }
 
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 1;
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto 40px;
         }
 
-        .stat-item {
-            text-align: center;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.15);
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
             border-radius: 16px;
-            min-width: 120px;
-            transition: all 0.3s ease;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        .stat-item:hover {
-            background: rgba(255, 255, 255, 0.25);
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(157, 78, 221, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .stat-card:hover {
             transform: translateY(-5px);
+            border-color: var(--border-glow);
+            box-shadow: 0 20px 40px rgba(0, 245, 255, 0.2);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
         }
 
         .stat-number {
             font-size: 2.5em;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            line-height: 1.2;
-        }
-
-        .stat-label {
-            font-size: 0.85em;
-            color: rgba(255, 255, 255, 0.8);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 600;
-            margin-top: 5px;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
+            margin-bottom: 5px;
             position: relative;
             z-index: 1;
         }
 
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
         .social-link {
-            padding: 14px 28px;
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
+            padding: 15px 35px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            color: var(--text-primary);
             text-decoration: none;
-            border-radius: 30px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50px;
             font-weight: 600;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* 语言切换按钮 */
+        .lang-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 10px 20px;
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-toggle:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 25px rgba(0, 245, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .lang-toggle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
         }
 
         .social-link:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 15px 35px rgba(0, 245, 255, 0.3);
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        /* 微信二维码模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 245, 255, 0.2);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 0, 110, 0.2);
+            border: 1px solid rgba(255, 0, 110, 0.3);
+            color: var(--accent-pink);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 0, 110, 0.3);
+            border-color: var(--accent-pink);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-qr {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 16px;
+            border: 3px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .modal-desc {
+            color: var(--text-secondary);
+            font-size: 1em;
+            line-height: 1.6;
         }
 
         /* 板块 */
         .section {
-            padding: 40px;
-            margin-bottom: 40px;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 35px;
+            margin-bottom: 100px;
         }
 
         .section-title {
-            font-size: 2.2em;
+            font-size: 2.5em;
             font-weight: 800;
-            color: white;
-            display: flex;
-            align-items: center;
-            gap: 15px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--glass-border);
         }
 
-        .section-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5em;
-            backdrop-filter: blur(10px);
-        }
-
-        .refresh-btn {
-            padding: 10px 20px;
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9em;
-            font-weight: 600;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
-        }
-
-        .refresh-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: scale(1.05);
-        }
-
-        /* 项目展示 */
+        /* 项目网格 */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-            gap: 25px;
+            gap: 30px;
         }
 
         .project-card {
-            background: rgba(255, 255, 255, 0.15);
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
             border-radius: 20px;
-            padding: 28px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 35px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
         }
@@ -324,217 +529,320 @@
             left: 0;
             width: 100%;
             height: 4px;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
             transform: scaleX(0);
-            transition: transform 0.4s ease;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
         }
 
         .project-card:hover {
-            transform: translateY(-8px);
-            background: rgba(255, 255, 255, 0.25);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: translateY(-10px);
+            border-color: var(--border-glow);
+            box-shadow: 0 30px 60px rgba(0, 245, 255, 0.2);
         }
 
         .project-card:hover::before {
             transform: scaleX(1);
         }
 
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
         .project-header {
             display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            margin-bottom: 15px;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
         }
 
         .project-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 12px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5em;
-            flex-shrink: 0;
+            font-size: 1.8em;
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+            transition: transform 0.4s ease;
         }
 
-        .project-name {
+        .project-card:hover .project-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .project-title {
             font-size: 1.5em;
             font-weight: 700;
-            margin-bottom: 12px;
-            color: white;
         }
 
-        .project-name a {
-            color: white;
+        .project-title a {
+            color: var(--text-primary);
             text-decoration: none;
             position: relative;
         }
 
-        .project-name a::after {
+        .project-title a::after {
             content: '';
             position: absolute;
             bottom: -2px;
             left: 0;
             width: 0;
             height: 2px;
-            background: white;
-            transition: width 0.3s ease;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transition: width 0.3s;
         }
 
-        .project-card:hover .project-name a::after {
+        .project-card:hover .project-title a::after {
             width: 100%;
         }
 
         .project-description {
-            color: rgba(255, 255, 255, 0.85);
-            margin-bottom: 20px;
-            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.8;
             font-size: 1.05em;
+            position: relative;
+            z-index: 1;
         }
 
         .project-meta {
             display: flex;
-            gap: 20px;
+            gap: 25px;
+            margin-bottom: 20px;
             font-size: 0.95em;
-            color: rgba(255, 255, 255, 0.75);
-            flex-wrap: wrap;
-            margin-bottom: 15px;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
         }
 
         .project-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .project-topics {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .topic-badge {
+            background: rgba(0, 245, 255, 0.1);
+            color: var(--accent-cyan);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.85em;
+            font-weight: 600;
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .topic-badge:hover {
+            background: rgba(0, 245, 255, 0.2);
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* 文档卡片 */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .doc-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: block;
+        }
+
+        .doc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple), var(--accent-cyan));
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .doc-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.08) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 0, 110, 0.3);
+            box-shadow: 0 30px 60px rgba(255, 0, 110, 0.2);
+        }
+
+        .doc-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .doc-card:hover::after {
+            opacity: 1;
+        }
+
+        .doc-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .doc-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            box-shadow: 0 15px 35px rgba(255, 0, 110, 0.4);
+            transition: transform 0.4s ease;
+            flex-shrink: 0;
+        }
+
+        .doc-card:hover .doc-icon {
+            transform: rotate(-8deg) scale(1.15);
+        }
+
+        .doc-title-group {
+            flex: 1;
+        }
+
+        .doc-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .doc-subtitle {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .doc-description {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 1.05em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .doc-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .doc-feature {
+            background: rgba(255, 0, 110, 0.1);
+            color: var(--accent-pink);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            border: 1px solid rgba(255, 0, 110, 0.25);
+            transition: all 0.3s;
+        }
+
+        .doc-feature:hover {
+            background: rgba(255, 0, 110, 0.2);
+            border-color: var(--accent-pink);
+            transform: translateY(-2px);
+        }
+
+        .doc-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            padding-top: 20px;
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .doc-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .doc-stat {
             display: flex;
             align-items: center;
             gap: 6px;
             font-weight: 500;
         }
 
-        .project-topics {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .topic-badge {
-            background: rgba(255, 255, 255, 0.25);
-            color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85em;
+        .doc-link {
+            color: var(--accent-pink);
             font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
             transition: all 0.3s;
         }
 
-        .topic-badge:hover {
-            background: rgba(255, 255, 255, 0.35);
-            transform: translateY(-2px);
-        }
-
-        /* 最近动态 */
-        .activity-list {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .activity-item {
-            display: flex;
-            gap: 20px;
-            padding: 25px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 18px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .activity-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
-            transform: scaleY(0);
-            transition: transform 0.4s ease;
-        }
-
-        .activity-item:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateX(5px);
-        }
-
-        .activity-item:hover::before {
-            transform: scaleY(1);
-        }
-
-        .activity-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4em;
-            flex-shrink: 0;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        .activity-content {
-            flex: 1;
-        }
-
-        .activity-title {
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: white;
-            font-size: 1.1em;
-        }
-
-        .activity-title a {
-            color: white;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-            transition: border-color 0.3s;
-        }
-
-        .activity-title a:hover {
-            border-color: white;
-        }
-
-        .activity-time {
-            font-size: 0.9em;
-            color: rgba(255, 255, 255, 0.65);
-            font-weight: 500;
-        }
-
-        .activity-repo {
-            font-size: 0.95em;
-            color: rgba(255, 255, 255, 0.85);
-            margin-top: 8px;
-            font-weight: 500;
-        }
-
-        .activity-repo a {
-            color: white;
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
-
-        .activity-repo a:hover {
-            opacity: 0.8;
+        .doc-link:hover {
+            gap: 12px;
         }
 
         /* 加载状态 */
         .loading {
             text-align: center;
-            padding: 50px;
-            color: rgba(255, 255, 255, 0.8);
+            padding: 60px;
+            color: var(--text-secondary);
             font-size: 1.2em;
             font-weight: 500;
         }
@@ -550,141 +858,204 @@
             60%, 100% { content: '...'; }
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 0.9em;
         }
 
         /* 响应式 */
         @media (max-width: 768px) {
-            body {
-                padding: 20px 15px;
+            .container {
+                padding: 40px 20px;
             }
 
-            .profile-section {
-                padding: 40px 25px;
+            .hero h1 {
+                font-size: 2.5em;
             }
 
-            .name {
-                font-size: 2.2em;
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .projects-grid {
                 grid-template-columns: 1fr;
             }
 
-            .stats {
-                gap: 15px;
+            .docs-grid {
+                grid-template-columns: 1fr;
             }
-
-            .stat-item {
-                min-width: 100px;
-                padding: 15px;
-            }
-
-            .stat-number {
-                font-size: 2em;
-            }
-
-            .section {
-                padding: 30px 25px;
-            }
-
-            .section-title {
-                font-size: 1.8em;
-            }
-
-            .section-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 15px;
-            }
-        }
-
-        /* 错误状态 */
-        .error {
-            background: rgba(239, 68, 68, 0.2);
-            color: white;
-            padding: 20px;
-            border-radius: 16px;
-            margin: 20px 0;
-            text-align: center;
-            border: 2px solid rgba(239, 68, 68, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        /* 最后更新时间 */
-        .last-updated {
-            text-align: center;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9em;
-            margin-top: 20px;
-            font-weight: 500;
         }
     </style>
 </head>
 <body>
+    <button class="lang-toggle" onclick="toggleLanguage()" id="lang-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span id="lang-text">EN</span>
+    </button>
+
     <div class="container">
         <!-- 个人简介 -->
-        <section class="glass-card profile-section">
-            <div class="avatar-wrapper">
+        <section class="hero">
+            <div class="avatar-container">
                 <img src="https://avatars.githubusercontent.com/u/jaronnie" alt="Avatar" class="avatar" id="avatar">
-                <div class="status-badge"></div>
             </div>
-            <h1 class="name" id="name">加载中...</h1>
-            <p class="username" id="username"></p>
-            <p class="bio" id="bio"></p>
+            <h1 id="name">加载中...</h1>
+            <p class="hero-subtitle" id="username"></p>
+            <p class="hero-description" id="bio"></p>
 
-            <div class="stats">
-                <div class="stat-item">
+            <div class="stats-grid">
+                <div class="stat-card">
                     <div class="stat-number" id="repos">-</div>
-                    <div class="stat-label">精选项目</div>
+                    <div class="stat-label" data-i18n="stats.projects">精选项目</div>
                 </div>
-                <div class="stat-item">
+                <div class="stat-card">
                     <div class="stat-number" id="followers">-</div>
-                    <div class="stat-label">关注者</div>
+                    <div class="stat-label" data-i18n="stats.followers">关注者</div>
                 </div>
-                <div class="stat-item">
+                <div class="stat-card">
                     <div class="stat-number" id="following">-</div>
-                    <div class="stat-label">关注中</div>
+                    <div class="stat-label" data-i18n="stats.following">关注中</div>
                 </div>
-                <div class="stat-item">
+                <div class="stat-card">
                     <div class="stat-number" id="stars">-</div>
                     <div class="stat-label">Stars</div>
                 </div>
             </div>
 
             <div class="social-links" id="social-links">
-                <a href="https://github.com/jaronnie" target="_blank" class="social-link">🚀 GitHub</a>
-                <a href="mailto:your-email@example.com" class="social-link" id="email-link">📧 Email</a>
+                <a href="https://github.com/jaronnie" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                    </svg>
+                    <span data-i18n="social.github">GitHub</span>
+                </a>
+                <a href="https://twitter.com/jzeroio" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                    </svg>
+                    <span data-i18n="social.twitter">Twitter</span>
+                </a>
+                <a href="mailto:your-email@example.com" class="social-link" id="email-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <span data-i18n="social.email">Email</span>
+                </a>
+                <button class="social-link" onclick="showWeChatQR()">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8.5,13.5A1.5,1.5 0 1,1 10,15A1.5,1.5 0 0,1 8.5,13.5M14.5,13.5A1.5,1.5 0 1,1 16,15A1.5,1.5 0 0,1 14.5,13.5M8,11A3,3 0 0,0 5,14H11A3,3 0 0,0 8,11M17,11A3,3 0 0,0 14,14H20A3,3 0 0,0 17,11M12,2C6.5,2 2,6 2,11C2,13.5 3,15.8 4.6,17.5L2,22L7,19.5C8.5,20.4 10.2,21 12,21C17.5,21 22,17 22,12C22,6.5 17.5,2 12,2Z"></path>
+                    </svg>
+                    <span data-i18n="social.wechat">微信公众号</span>
+                </button>
             </div>
         </section>
 
         <!-- 项目展示 -->
-        <section class="glass-card section">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <span class="section-icon">📦</span>
-                    项目展示
-                </h2>
-                <button class="refresh-btn" onclick="refreshData()">🔄 刷新</button>
-            </div>
-            <div class="projects-grid" id="projects">
-                <div class="loading">加载项目</div>
+        <section class="section" id="projects">
+            <h2 class="section-title" data-i18n="section.projects">✨ 精选项目</h2>
+            <div class="projects-grid">
+                <div class="loading" data-i18n="loading.projects">加载项目中</div>
             </div>
         </section>
 
+        <!-- 教程 -->
+        <section class="section" id="tutorials">
+            <h2 class="section-title" data-i18n="section.tutorials">📚 教程</h2>
+            <div class="docs-grid">
+                <!-- 教程卡片将由 JavaScript 生成 -->
+            </div>
+        </section>
+
+        <!-- 微信公众号二维码模态框 -->
+        <div class="modal" id="wechat-modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeWeChatQR()">×</button>
+                <h3 class="modal-title" data-i18n="modal.wechat.title">💬 关注微信公众号</h3>
+                <img src="https://oss.jaronnie.com/gocloudcoder_qrcode.jpg" alt="微信公众号二维码" class="modal-qr">
+                <p class="modal-desc" data-i18n="modal.wechat.desc">扫描二维码，关注"gocloudcoder"公众号<br>获取更多技术干货和实战经验</p>
+            </div>
+        </div>
     </div>
 
     <script>
         const USERNAME = 'jaronnie';
         const API_BASE = 'https://api.github.com';
+
+        // 翻译数据
+        const translations = {
+            zh: {
+                'stats.projects': '精选项目',
+                'stats.followers': '关注者',
+                'stats.following': '关注中',
+                'social.github': 'GitHub',
+                'social.twitter': 'Twitter',
+                'social.email': 'Email',
+                'social.wechat': '微信公众号',
+                'section.projects': '✨ 精选项目',
+                'section.tutorials': '📚 教程',
+                'loading.projects': '加载项目中',
+                'modal.wechat.title': '💬 关注微信公众号',
+                'modal.wechat.desc': '扫描二维码，关注"gocloudcoder"公众号<br>获取更多技术干货和实战经验',
+                'tutorial.view': '查看教程',
+                'bio.default': '全栈开发者 | 开源爱好者',
+                'no.projects': '暂无项目'
+            },
+            en: {
+                'stats.projects': 'Projects',
+                'stats.followers': 'Followers',
+                'stats.following': 'Following',
+                'social.github': 'GitHub',
+                'social.twitter': 'Twitter',
+                'social.email': 'Email',
+                'social.wechat': 'WeChat',
+                'section.projects': '✨ Featured Projects',
+                'section.tutorials': '📚 Tutorials',
+                'loading.projects': 'Loading projects',
+                'modal.wechat.title': '💬 Follow WeChat Official Account',
+                'modal.wechat.desc': 'Scan QR code to follow "gocloudcoder"<br>for more technical content',
+                'tutorial.view': 'View Tutorial',
+                'bio.default': 'Full Stack Developer | Open Source Enthusiast',
+                'no.projects': 'No projects'
+            }
+        };
+
+        // 当前语言
+        let currentLang = localStorage.getItem('lang') || 'zh';
+
+        // 切换语言
+        function toggleLanguage() {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            localStorage.setItem('lang', currentLang);
+            applyLanguage();
+        }
+
+        // 应用语言
+        async function applyLanguage() {
+            // 更新语言按钮文本
+            document.getElementById('lang-text').textContent = currentLang === 'zh' ? 'EN' : '中文';
+
+            // 更新所有带 data-i18n 属性的元素
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+
+            // 重新加载内容以更新动态文本
+            await loadProfile();
+            await loadProjects();
+            await loadTutorials();
+        }
 
         async function fetchGitHubData(endpoint) {
             try {
@@ -706,94 +1077,118 @@
             document.getElementById('avatar').src = data.avatar_url;
             document.getElementById('name').textContent = data.name || data.login;
             document.getElementById('username').textContent = `@${data.login}`;
-            document.getElementById('bio').textContent = data.bio || '全栈开发者 | 开源爱好者';
-            document.getElementById('repos').textContent = FEATURED_PROJECTS.length; // 显示精选项目数量
+            document.getElementById('bio').textContent = data.bio || translations[currentLang]['bio.default'];
+            document.getElementById('repos').textContent = FEATURED_PROJECTS.length;
             document.getElementById('followers').textContent = data.followers;
             document.getElementById('following').textContent = data.following;
 
             if (data.email) {
                 document.getElementById('email-link').href = `mailto:${data.email}`;
             }
-
-            if (data.blog) {
-                const blogLink = document.createElement('a');
-                blogLink.href = data.blog;
-                blogLink.target = '_blank';
-                blogLink.className = 'social-link';
-                blogLink.textContent = '🌐 Blog';
-                document.getElementById('social-links').appendChild(blogLink);
-            }
         }
 
-        // 手动定义要展示的项目
         const FEATURED_PROJECTS = [
             {
                 name: 'jzero',
-                repo: 'jaronnie/jzero',  // 完整仓库路径
-                description: '增强版 go-zero 微服务框架，提供开箱即用的 API 网关、服务发现、负载均衡等企业级特性，让 Go 微服务开发更简单高效',
+                repo: 'jaronnie/jzero',
+                url: 'https://jzero.io',
+                description: {
+                    zh: '基于描述文件（proto/api/sql）自动生成服务端和客户端框架代码，同时使用内置的 jzero-skills 赋能 AI 生成符合最佳实践的生产级业务代码',
+                    en: 'Automatically generate server and client framework code based on descriptive files (proto/api/sql), while using built-in jzero-skills to empower AI to generate production-ready business code adhering to best practices'
+                },
                 icon: '⚡',
                 topics: ['go', 'microservices', 'api-gateway', 'rpc', 'service-discovery']
             },
             {
                 name: 'jzero-admin',
-                repo: 'jzero-io/jzero-admin',  // 完整仓库路径（组织名/仓库名）
-                description: '基于 jzero 构建的现代化后台管理系统，包含用户权限、菜单管理、操作日志等完整功能模块，开箱即用',
+                repo: 'jzero-io/jzero-admin',
+                description: {
+                    zh: '基于 jzero 构建的现代化后台管理系统，包含用户权限、菜单管理等完整功能模块，开箱即用',
+                    en: 'Modern admin dashboard built on jzero with user permissions, menu management, and complete functional modules'
+                },
                 icon: '🎯',
                 topics: ['admin', 'dashboard', 'rbac', 'vue3', 'go']
             },
             {
                 name: 'gvm',
-                repo: 'jaronnie/gvm',  // 完整仓库路径
-                description: '轻量级 Go 版本管理工具，支持多版本安装、切换和卸载，告别 GOPATH 和 GOROOT 烦恼，提升开发效率',
+                repo: 'jaronnie/gvm',
+                description: {
+                    zh: '轻量级 Go 版本管理工具，支持多版本安装、切换和卸载，告别 GOPATH 和 GOROOT 烦恼，提升开发效率',
+                    en: 'Lightweight Go version manager supporting multi-version installation, switching, and uninstallation'
+                },
                 icon: '🔧',
                 topics: ['go', 'version-manager', 'devops', 'tooling']
             },
             {
                 name: 'grum',
-                repo: 'jaronnie/grum',  // 完整仓库路径
-                description: '智能 Git 仓库管理工具，简化 Git 日常工作流，支持批量操作、自动同步、分支管理等高级功能',
+                repo: 'jaronnie/grum',
+                description: {
+                    zh: '为不同远程仓库 git 配置提交代码配置，配置简单，跨平台特性',
+                    en: 'Configure git commit settings for different remote repositories with simple configuration and cross-platform support'
+                },
                 icon: '📦',
                 topics: ['git', 'repository', 'cli', 'developer-tools']
             }
         ];
 
+        // 教程数据
+        const TUTORIALS = [
+            {
+                title: '0xroad',
+                subtitle: 'jaronnie/0xroad',
+                description: {
+                    zh: '通向 0x 世界之路！',
+                    en: 'The road to 0x world!'
+                },
+                icon: '🛤️',
+                features: ['Solidity', 'Uniswap', 'Chainlink', 'DApps'],
+                repo: 'jaronnie/0xroad',
+                url: 'https://0xroad.jaronnie.com'
+            }
+        ];
+
         async function loadProjects() {
-            const container = document.getElementById('projects');
+            const container = document.querySelector('#projects .projects-grid');
+            container.innerHTML = '<div class="loading">加载项目中</div>';
 
-            container.innerHTML = '<div class="loading">加载项目</div>';
-
-            // 获取所有项目的详细信息
             const projectsData = await Promise.all(
                 FEATURED_PROJECTS.map(async (project) => {
-                    const repoPath = project.repo || `${USERNAME}/${project.name}`; // 优先使用指定的 repo
+                    const repoPath = project.repo || `${USERNAME}/${project.name}`;
                     const repo = await fetchGitHubData(`/repos/${repoPath}`);
                     return { ...project, repo };
                 })
             );
 
-            // 过滤掉获取失败的项目
             const validProjects = projectsData.filter(p => p.repo);
 
             if (validProjects.length === 0) {
-                container.innerHTML = '<p style="text-align: center; color: rgba(255,255,255,0.7);">暂无项目</p>';
+                container.innerHTML = `<p style="text-align: center; color: var(--text-secondary);">${translations[currentLang]['no.projects']}</p>`;
                 return;
             }
 
             container.innerHTML = validProjects.map(project => {
                 const repo = project.repo;
+                const description = typeof project.description === 'object'
+                    ? project.description[currentLang]
+                    : project.description;
+                const updatedAt = new Date(repo.updated_at).toLocaleDateString(currentLang === 'zh' ? 'zh-CN' : 'en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
                 return `
                     <div class="project-card">
                         <div class="project-header">
                             <div class="project-icon">${project.icon}</div>
+                            <div class="project-title">
+                                <a href="${project.url || repo.html_url}" target="_blank">${project.name}</a>
+                            </div>
                         </div>
-                        <div class="project-name">
-                            <a href="${repo.html_url}" target="_blank">${project.name}</a>
-                        </div>
-                        <div class="project-description">${project.description}</div>
+                        <div class="project-description">${description}</div>
                         <div class="project-meta">
                             <span>⭐ ${repo.stargazers_count}</span>
                             <span>🍴 ${repo.forks_count}</span>
-                            <span>📅 ${new Date(repo.updated_at).toLocaleDateString('zh-CN')}</span>
+                            <span>📅 ${updatedAt}</span>
                         </div>
                         <div class="project-topics">
                             ${project.topics.map(topic => `
@@ -806,10 +1201,9 @@
         }
 
         async function calculateStars() {
-            // 只计算展示项目的 stars
             const projectsStars = await Promise.all(
                 FEATURED_PROJECTS.map(async (project) => {
-                    const repoPath = project.repo || `${USERNAME}/${project.name}`; // 优先使用指定的 repo
+                    const repoPath = project.repo || `${USERNAME}/${project.name}`;
                     const repo = await fetchGitHubData(`/repos/${repoPath}`);
                     return repo ? repo.stargazers_count : 0;
                 })
@@ -820,32 +1214,99 @@
         }
 
         async function refreshData() {
-            const buttons = document.querySelectorAll('.refresh-btn');
-            buttons.forEach(btn => {
-                btn.textContent = '⏳ 加载中...';
-                btn.disabled = true;
-            });
-
             await Promise.all([
                 loadProfile(),
                 loadProjects(),
                 calculateStars()
             ]);
-
-            buttons.forEach(btn => {
-                btn.textContent = '🔄 刷新';
-                btn.disabled = false;
-            });
         }
 
-        // 自动定时更新（5分钟）
+        // 加载教程
+        async function loadTutorials() {
+            const container = document.querySelector('#tutorials .docs-grid');
+
+            // 获取教程仓库的信息
+            const tutorialsWithData = await Promise.all(
+                TUTORIALS.map(async (tutorial) => {
+                    if (tutorial.repo && tutorial.repo !== USERNAME) {
+                        const repo = await fetchGitHubData(`/repos/${tutorial.repo}`);
+                        return { ...tutorial, repo };
+                    }
+                    return tutorial;
+                })
+            );
+
+            container.innerHTML = tutorialsWithData.map(tutorial => {
+                const stars = tutorial.repo ? tutorial.repo.stargazers_count : 'N/A';
+                const forks = tutorial.repo ? tutorial.repo.forks_count : 'N/A';
+                const description = typeof tutorial.description === 'object'
+                    ? tutorial.description[currentLang]
+                    : tutorial.description;
+
+                return `
+                    <a href="${tutorial.url}" target="_blank" class="doc-card">
+                        <div class="doc-header">
+                            <div class="doc-icon">${tutorial.icon}</div>
+                            <div class="doc-title-group">
+                                <div class="doc-title">${tutorial.title}</div>
+                                <div class="doc-subtitle">${tutorial.subtitle}</div>
+                            </div>
+                        </div>
+                        <div class="doc-description">${description}</div>
+                        <div class="doc-features">
+                            ${tutorial.features.map(feature => `
+                                <span class="doc-feature">${feature}</span>
+                            `).join('')}
+                        </div>
+                        <div class="doc-meta">
+                            <div class="doc-stats">
+                                <span class="doc-stat">⭐ ${stars}</span>
+                                <span class="doc-stat">🍴 ${forks}</span>
+                            </div>
+                            <span class="doc-link">${translations[currentLang]['tutorial.view']} →</span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
         function startAutoRefresh() {
-            setInterval(refreshData, 5 * 60 * 1000); // 5分钟
+            setInterval(refreshData, 5 * 60 * 1000);
         }
 
-        // 初始化加载所有数据
+        // 显示微信公众号二维码
+        function showWeChatQR() {
+            const modal = document.getElementById('wechat-modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭微信公众号二维码
+        function closeWeChatQR() {
+            const modal = document.getElementById('wechat-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 点击模态框外部关闭
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('wechat-modal');
+            if (e.target === modal) {
+                closeWeChatQR();
+            }
+        });
+
+        // ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeWeChatQR();
+            }
+        });
+
         async function init() {
+            applyLanguage();
             await refreshData();
+            await loadTutorials();
             startAutoRefresh();
         }
 
